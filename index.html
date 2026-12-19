@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b14">
+<title>CYCLONE ACCESS V2.0 </title>
+<style>
+:root{color-scheme:dark;--bg:#080b14;--panel:rgba(18,24,40,.9);--line:rgba(139,160,205,.2);--cyan:#53e7ff;--text:#edf3ff;--muted:#8d9ab5}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 15% 10%,#53e7ff20,transparent 42%),radial-gradient(ellipse at 90% 90%,#9c7bff24,transparent 45%);pointer-events:none}
+#setup{position:absolute;inset:0;display:grid;place-items:center;padding:22px;z-index:5}
+.card{width:min(440px,100%);padding:26px;border:1px solid var(--line);border-radius:24px;background:var(--panel);box-shadow:0 24px 80px #0008;backdrop-filter:blur(18px)}
+.logo{font-size:12px;letter-spacing:3px;color:var(--cyan);font-weight:800}.card h1{font-size:25px;margin:12px 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:22px}
+input{width:100%;padding:15px 14px;border-radius:13px;border:1px solid var(--line);background:#080d19;color:var(--text);outline:none;font-size:15px}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #53e7ff18}
+button{border:0;border-radius:12px;padding:13px 16px;background:linear-gradient(110deg,var(--cyan),#9d8aff);color:#07101c;font-weight:800;font-size:14px;cursor:pointer}
+.actions{display:flex;gap:10px;margin-top:12px}.actions button{flex:1}.secondary{background:#202a40;color:var(--text);border:1px solid var(--line)}
+#app{position:absolute;inset:0;display:none}#top{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;background:#0b1020;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.brand{font-size:12px;letter-spacing:1.5px;font-weight:800;color:var(--cyan)}.gear{width:36px;height:36px;padding:0;background:#1b2640;color:white;border:1px solid var(--line);font-size:18px}
+#frame{width:100%;height:calc(100% - 52px);border:0;background:white}
+#settings{display:none;position:absolute;right:12px;top:60px;width:min(340px,calc(100% - 24px));padding:17px;border:1px solid var(--line);border-radius:18px;background:#10182a;z-index:4;box-shadow:0 18px 50px #000a}
+#settings h3{margin:0 0 12px;font-size:16px}#status{font-size:11px;color:var(--muted);margin-top:12px;overflow-wrap:anywhere}
+#loading{position:absolute;inset:52px 0 0;display:none;place-items:center;background:#080b14;color:var(--cyan);z-index:1;font-size:13px;letter-spacing:1px;pointer-events:none}
+</style>
+</head>
+<body>
+<section id="setup"><div class="card">
+<div class="logo">CYCLONE • WEB ACCESS V2.0</div><h1>Set your start page</h1>
+<div class="sub">Enter a website address. It will be saved on this device and opened automatically next time.</div>
+<input id="firstUrl" type="url" inputmode="url" placeholder="https://example.com" autocomplete="url">
+<div class="actions"><button id="startBtn">SAVE & OPEN</button></div><div id="setupStatus" class="sub" style="margin:12px 0 0"></div>
+</div></section>
+<main id="app">
+<header id="top"><div class="brand">CYCLONE / PRO BROWSER</div><button class="gear" id="gearBtn" aria-label="Settings">⚙</button></header>
+<div id="loading">LOADING PAGE…</div><iframe id="frame" title="Website" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; clipboard-read; clipboard-write"></iframe>
+<aside id="settings"><h3>Launcher Settings</h3><input id="editUrl" type="url" inputmode="url" placeholder="https://brocyclone.com">
+<div class="actions"><button id="saveBtn">SAVE & LOAD</button><button class="secondary" id="closeBtn">CLOSE</button></div>
+<div id="status">UA is configured by the Android native WebView.</div></aside>
+</main>
+<script>
+(() => {
+ const KEY="brocyclone_target_url_v1", $=id=>document.getElementById(id);
+ function normalize(value){
+  let raw=(value||"").trim(); if(!raw) throw Error("Enter a website address.");
+  if(!/^https?:\/\//i.test(raw)) raw="https://"+raw;
+  const u=new URL(raw); if(!["http:","https:"].includes(u.protocol)) throw Error("Only HTTP and HTTPS are supported.");
+  return u.href;
+ }
+ function openTarget(value){
+  try{
+   const url=normalize(value);localStorage.setItem(KEY,url);
+   $("setup").style.display="none";$("app").style.display="block";$("settings").style.display="none";
+   $("loading").style.display="grid";$("frame").src=url;$("editUrl").value=url;
+   $("status").textContent="Saved: "+url+" | Current UA: "+navigator.userAgent;
+  }catch(e){$("setupStatus").textContent=e.message;$("status").textContent=e.message;}
+ }
+ $("startBtn").onclick=()=>openTarget($("firstUrl").value);
+ $("firstUrl").onkeydown=e=>{if(e.key==="Enter")openTarget($("firstUrl").value)};
+ $("gearBtn").onclick=()=>{$("editUrl").value=localStorage.getItem(KEY)||"";$("settings").style.display=$("settings").style.display==="block"?"none":"block"};
+ $("closeBtn").onclick=()=>$("settings").style.display="none";
+ $("saveBtn").onclick=()=>openTarget($("editUrl").value);
+ $("frame").onload=()=>$("loading").style.display="none";
+ const saved=localStorage.getItem(KEY);if(saved)openTarget(saved);
+})();
+</script>
+</body></html>
