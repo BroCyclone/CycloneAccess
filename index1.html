@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06030f">
+<meta name="description" content="CycloneAccess Launcher by BroCyclone">
+<title>CycloneAccess Launcher</title>
+<style>
+:root{color-scheme:dark;--bg:#06030f;--purple:#7c3aed;--cyan:#06b6d4;--pink:#ec4899;--text:#f5f1ff;--muted:#a69bbd;--line:rgba(167,139,250,.2);--ease:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}body{min-height:100svh;overflow-x:hidden}
+.universe{position:fixed;inset:0;z-index:-3;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#160b32,#090516 44%,#06030f 78%)}
+.nebula{position:absolute;inset:-35%;filter:blur(44px);opacity:.65;will-change:transform}.n1{background:radial-gradient(ellipse at 25% 35%,#7c3aed4a,transparent 36%),radial-gradient(ellipse at 70% 62%,#06b6d438,transparent 34%);animation:drift 28s ease-in-out infinite alternate}.n2{background:radial-gradient(ellipse at 68% 24%,#ec489930,transparent 31%),radial-gradient(ellipse at 35% 78%,#5b21b63b,transparent 36%);animation:drift 37s ease-in-out infinite alternate-reverse}.n3{background:radial-gradient(ellipse at 50% 50%,#06b6d418,transparent 28%);animation:spin 65s linear infinite}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+@keyframes drift{to{transform:translate(4%,3%) rotate(9deg) scale(1.12)}}@keyframes spin{to{transform:rotate(360deg) scale(1.15)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes orbitBack{to{transform:rotate(-360deg)}}@keyframes shimmer{to{background-position:220% center}}@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 38px #06b6d46b,inset 0 0 24px #7c3aed47}}@keyframes blink{50%{opacity:.25}}@keyframes progress{to{width:100%}}@keyframes appear{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}@keyframes glow{50%{box-shadow:0 0 34px #7c3aed22,0 0 55px #06b6d410}}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}@keyframes sheen{to{transform:translateX(160%) skewX(-18deg)}}
+.screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px 18px;transition:opacity .65s var(--ease),transform .65s var(--ease)}
+#splash{position:fixed;inset:0;z-index:5;background:#06030f18}#splash.leaving{opacity:0;transform:scale(1.035);pointer-events:none}
+.portal{width:164px;height:164px;position:relative;display:grid;place-items:center;margin:0 auto 28px;filter:drop-shadow(0 0 24px #7c3aed38)}.portal:before{content:"";position:absolute;inset:8px;border-radius:50%;background:conic-gradient(transparent,#7c3aed80,#06b6d48c,transparent,#ec489966,transparent);filter:blur(11px);animation:orbit 8s linear infinite}
+.orbit{position:absolute;inset:3px;border-radius:50%;border:1px solid #06b6d48c;animation:orbit 13s linear infinite}.o2{inset:17px;border-color:#ec48998c;border-style:dashed;animation:orbitBack 17s linear infinite}.o3{inset:29px;border-color:#a78bfa;border-width:2px 1px 1px;animation:orbit 9s linear infinite}.orbit:after{content:"";position:absolute;top:12%;left:15%;width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.core{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:27px;font-weight:900;letter-spacing:-2px;background:linear-gradient(145deg,#7c3aed59,#06b6d42b);border:1px solid #a5f3fc8c;box-shadow:0 0 32px #06b6d440,inset 0 0 24px #7c3aed33;animation:pulse 2.4s ease-in-out infinite}
+.brand-title{font-size:clamp(25px,6vw,37px);font-weight:900;letter-spacing:.13em;text-align:center;margin:0;background:linear-gradient(100deg,#fff 10%,#c4b5fd 35%,#67e8f9 55%,#f9a8d4 72%,#fff 90%);background-size:220% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shimmer 4s linear infinite}
+.eyebrow{margin:11px 0 0;color:#b7a9d3;font-size:10px;letter-spacing:.3em;text-transform:uppercase}.pill{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:9px 14px;border:1px solid #06b6d440;border-radius:999px;background:#06b6d412;color:#b9f6ff;font-size:10px;letter-spacing:.16em}.dot{width:7px;height:7px;border-radius:50%;background:#4adece;box-shadow:0 0 12px #4adece;animation:blink 1s infinite}
+.boot{width:min(280px,76vw);margin-top:26px}.boot-meta{display:flex;justify-content:space-between;color:#8f83a9;font-size:10px;letter-spacing:.13em;margin-bottom:9px}.track{height:4px;border-radius:99px;overflow:hidden;background:#a78bfa24}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan),var(--pink));box-shadow:0 0 15px #06b6d4cc}.fill.running{animation:progress 2.2s cubic-bezier(.4,0,.2,1) forwards}
+#main{display:none;opacity:0}#main.visible{display:flex;animation:appear .8s var(--ease) forwards}.content{width:min(100%,470px);margin:auto}.topline{display:flex;align-items:center;justify-content:space-between;margin:0 2px 22px}.mini-brand{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.15em;font-weight:800}.mini-mark{width:29px;height:29px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#7c3aed66,#06b6d440);border:1px solid #a5f3fc55}.version{font-size:9px;color:#9488ac;letter-spacing:.14em;border:1px solid #a78bfa2b;padding:6px 9px;border-radius:99px}
+.panel{position:relative;overflow:hidden;padding:clamp(22px,5vw,30px);border-radius:25px;border:1px solid var(--line);background:linear-gradient(145deg,#160f2be0,#0a0818c7);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);animation:glow 5s ease-in-out infinite}.panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#7c3aed1a,transparent 34%,transparent 70%,#06b6d412)}.panel>*{position:relative}
+h2{margin:0;font-size:clamp(23px,5vw,29px);font-weight:850;letter-spacing:-.045em}.sub{margin:9px 0 23px;color:var(--muted);font-size:13px;line-height:1.65}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:22px}.info-card{position:relative;min-width:0;padding:14px;border:1px solid #a78bfa29;border-radius:15px;background:#ffffff08;transition:transform .25s var(--ease),border-color .25s,background .25s,box-shadow .25s;overflow:hidden;outline:none}.info-card:after{content:"";position:absolute;top:-80%;left:-40%;width:30%;height:260%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff18,transparent);opacity:0}.info-card:hover,.info-card:focus-visible{transform:translateY(-3px);border-color:#06b6d473;background:#06b6d40b;box-shadow:0 9px 25px #0003,0 0 18px #06b6d412}.info-card:hover:after,.info-card:focus-visible:after{opacity:1;animation:sheen .8s ease}
+.info-label{display:flex;align-items:center;gap:7px;color:#a99bbf;font-size:9px;font-weight:700;letter-spacing:.14em}.info-icon{color:var(--cyan);font-size:13px}.info-value{display:block;margin-top:10px;color:#eee9fa;font-size:12px;font-weight:650;overflow-wrap:anywhere;line-height:1.45}.info-note{display:block;margin-top:4px;color:#766b8e;font-size:9px}
+label{display:block;margin:0 0 9px;color:#d5cbea;font-size:11px;font-weight:700;letter-spacing:.08em}.url-input{width:100%;height:53px;padding:0 15px;border-radius:13px;border:1px solid #a78bfa3b;outline:none;background:#04030da6;color:white;font-size:14px;transition:border-color .22s,box-shadow .22s,background .22s}.url-input::placeholder{color:#6f6483}.url-input:focus{border-color:#06b6d4b8;background:#06b6d409;box-shadow:0 0 0 3px #06b6d41f,0 0 23px #06b6d41f}.url-input.invalid{border-color:#ec4899cc;box-shadow:0 0 0 3px #ec48991a}
+.launch-btn{position:relative;isolation:isolate;overflow:hidden;width:100%;height:53px;margin-top:14px;border:1px solid #a5f3fc55;border-radius:13px;background:linear-gradient(105deg,#6d28d9,#7c3aed 43%,#0891b2);box-shadow:0 8px 24px #7c3aed38,inset 0 1px #ffffff2b;font-weight:800;font-size:12px;letter-spacing:.15em;cursor:pointer;transition:transform .2s var(--ease),filter .2s,box-shadow .2s}.launch-btn:before{content:"";position:absolute;z-index:-1;top:-60%;left:-45%;width:28%;height:220%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff3d,transparent)}.launch-btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 12px 30px #7c3aed52,0 0 24px #06b6d41f}.launch-btn:hover:before{animation:sheen .75s ease}.launch-btn:active{transform:scale(.985)}.launch-btn:disabled{opacity:.7;cursor:wait}.btn-content{display:inline-flex;align-items:center;justify-content:center;gap:10px}.spinner{display:none;width:14px;height:14px;border:2px solid #ffffff59;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}.loading .spinner{display:inline-block}.loading .arrow{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}.error{min-height:17px;margin:9px 1px 0;color:#f9a8d4;font-size:11px}.shake{animation:shake .38s ease}.helper{margin:4px 0 0;color:#817693;font-size:10px;line-height:1.6;text-align:center}.footer{padding:22px 12px 4px;color:#716783;font-size:9px;letter-spacing:.24em;text-align:center}.footer strong{color:#b7a8d0;font-weight:800}
+@media(max-width:390px){.screen{padding:22px 15px 15px}.portal{width:145px;height:145px}.info-grid{gap:8px}.info-card{padding:12px}.panel{border-radius:21px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="universe" aria-hidden="true"><div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div></div>
+<canvas id="particles" aria-hidden="true"></canvas><div class="noise" aria-hidden="true"></div>
+<section class="screen" id="splash" aria-label="CycloneAccess boot screen">
+ <div class="portal" aria-hidden="true"><div class="orbit"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="core">CA</div></div>
+ <h1 class="brand-title">CYCLONE ACCESS</h1><p class="eyebrow">SECURE CONNECTION PORTAL</p>
+ <div class="pill"><span class="dot"></span><span id="bootStatus">INITIALIZING SYSTEM</span></div>
+ <div class="boot"><div class="boot-meta"><span>BOOT SEQUENCE</span><span id="progressText">0%</span></div><div class="track"><div class="fill" id="progressFill"></div></div></div>
+</section>
+<main class="screen" id="main">
+ <div class="content">
+  <div class="topline"><div class="mini-brand"><span class="mini-mark">CA</span><span>CYCLONE ACCESS</span></div><span class="version">LAUNCHER // 1.0</span></div>
+  <section class="panel" id="panel">
+   <h2>Connection Setup</h2><p class="sub">Configure your destination and establish a direct connection through the access portal.</p>
+   <div class="info-grid">
+    <article class="info-card" tabindex="0"><div class="info-label"><span class="info-icon">⌁</span> IP ADDRESS</div><strong class="info-value" id="ipAddress">Detecting network…</strong><span class="info-note" id="ipStatus">PUBLIC NETWORK</span></article>
+    <article class="info-card" tabindex="0"><div class="info-label"><span class="info-icon">◈</span> USER AGENT</div><strong class="info-value" id="userAgent">Reading browser…</strong><span class="info-note">CURRENT BROWSER ID</span></article>
+   </div>
+   <form id="launchForm" novalidate><label for="targetUrl">DESTINATION URL</label><input class="url-input" id="targetUrl" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="Enter website URL (e.g. example.com)" aria-describedby="urlError">
+    <button class="launch-btn" id="launchButton" type="submit"><span class="btn-content"><span class="spinner" aria-hidden="true"></span><span id="buttonText">LAUNCH CONNECTION</span><span class="arrow" aria-hidden="true">↗</span></span></button><p class="error" id="urlError" role="alert" aria-live="polite"></p>
+   </form><p class="helper">HTTPS is added automatically when no protocol is provided.</p>
+  </section><footer class="footer">DEVELOPED BY <strong>BROCYCLONE</strong></footer>
+ </div>
+</main>
+<script>
+(() => {
+ "use strict";
+ const KEY="cycloneAccess.targetUrl";let memory=Object.create(null);
+ const store={
+  get(k){try{const v=localStorage.getItem(k);if(v!==null)memory[k]=v;return v!==null?v:(memory[k]??null)}catch(_){return memory[k]??null}},
+  set(k,v){memory[k]=String(v);try{localStorage.setItem(k,String(v))}catch(_){}},
+  remove(k){delete memory[k];try{localStorage.removeItem(k)}catch(_){}}
+ };
+ const $=id=>document.getElementById(id),splash=$("splash"),main=$("main"),fill=$("progressFill");
+ let finished=false,started=performance.now(),timer=0,redirecting=false;
+ if(new URLSearchParams(location.search).get("reset")==="1"){
+  store.remove(KEY);
+  try{const u=new URL(location.href);u.searchParams.delete("reset");history.replaceState(null,"",u.pathname+u.search+u.hash)}catch(_){}
+ }
+ function normalize(raw){
+  let value=String(raw||"").trim();if(!value)throw Error("Enter a destination URL to continue.");
+  if(!/^[a-zA-Z][a-zA-Z\d+.-]*:\/\//.test(value))value="https://"+value;
+  let u;try{u=new URL(value)}catch(_){throw Error("Enter a valid website address.")}
+  if(!["http:","https:"].includes(u.protocol))throw Error("Only HTTP and HTTPS addresses are supported.");
+  if(!u.hostname||(!u.hostname.includes(".")&&u.hostname!=="localhost"))throw Error("Enter a valid website address, such as example.com.");
+  return u.href;
+ }
+ function reveal(){
+  if(finished)return;finished=true;clearInterval(timer);
+  $("progressText").textContent="100%";fill.style.width="100%";$("bootStatus").textContent="SYSTEM READY";
+  splash.classList.add("leaving");
+  setTimeout(()=>{splash.hidden=true;main.classList.add("visible");main.style.opacity="1";$("targetUrl").focus({preventScroll:true})},620);
+ }
+ function finishBoot(){
+  if(finished)return;const saved=store.get(KEY);
+  if(saved){try{const target=normalize(saved);finished=true;clearInterval(timer);$("bootStatus").textContent="RESTORING CONNECTION";$("progressText").textContent="100%";fill.style.width="100%";setTimeout(()=>location.replace(target),180);return}catch(_){store.remove(KEY)}}
+  reveal();
+ }
+ fill.classList.add("running");
+ timer=setInterval(()=>{const elapsed=performance.now()-started,p=Math.min(100,Math.round(elapsed/2200*100));$("progressText").textContent=p+"%";$("bootStatus").textContent=["INITIALIZING SYSTEM","SCANNING INTERFACE","ESTABLISHING PORTAL","SYSTEM READY"][Math.min(3,Math.floor(p/30))];if(elapsed>=2200)finishBoot()},35);
+ const hardTimeout=setTimeout(()=>{if(!finished){const saved=store.get(KEY);if(saved){try{location.replace(normalize(saved));return}catch(_){store.remove(KEY)}}reveal()}},5200);
+ $("userAgent").textContent=navigator.userAgent||"Unavailable";
+ async function getIp(){
+  const value=$("ipAddress"),status=$("ipStatus");let timeout;
+  try{const controller=new AbortController();timeout=setTimeout(()=>controller.abort(),4500);const res=await fetch("https://api.ipify.org?format=json",{cache:"no-store",signal:controller.signal});clearTimeout(timeout);if(!res.ok)throw Error();const data=await res.json();if(!data.ip)throw Error();value.textContent=data.ip;status.textContent="PUBLIC NETWORK"}
+  catch(_){clearTimeout(timeout);value.textContent="Offline / Unavailable";status.textContent="NETWORK NOT DETECTED"}
+ }
+ getIp();
+ function invalid(message){
+  $("urlError").textContent=message;$("targetUrl").classList.add("invalid");const p=$("panel");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake");$("targetUrl").focus();
+ }
+ $("targetUrl").addEventListener("input",()=>{$("targetUrl").classList.remove("invalid");$("urlError").textContent=""});
+ $("launchForm").addEventListener("submit",e=>{
+  e.preventDefault();if(redirecting)return;let target;
+  try{target=normalize($("targetUrl").value)}catch(err){invalid(err.message);return}
+  redirecting=true;store.set(KEY,target);$("launchButton").disabled=true;$("launchButton").classList.add("loading");$("buttonText").textContent="CONNECTING…";$("urlError").textContent="Secure route prepared. Redirecting…";setTimeout(()=>location.assign(target),650);
+ });
+ // Responsive canvas particle field.
+ const canvas=$("particles"),ctx=canvas.getContext("2d",{alpha:true}),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let w=0,h=0,dpr=1,particles=[],raf=0;
+ function resize(){
+  dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(85,Math.max(35,Math.floor(w*h/18000)));
+  particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.45+.35,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.2,a:Math.random()*.48+.16,p:Math.random()*Math.PI*2,hue:[185,265,320][Math.floor(Math.random()*3)]}));
+ }
+ function draw(){
+  ctx.clearRect(0,0,w,h);
+  for(const p of particles){
+   if(!reduce){p.x+=p.vx;p.y+=p.vy;p.p+=.012;if(p.x<-5)p.x=w+5;if(p.x>w+5)p.x=-5;if(p.y<-5)p.y=h+5;if(p.y>h+5)p.y=-5}
+   ctx.beginPath();ctx.fillStyle="hsla("+p.hue+",95%,76%,"+(p.a*(.72+Math.sin(p.p)*.28))+")";ctx.shadowBlur=10;ctx.shadowColor="hsla("+p.hue+",95%,70%,.65)";ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+  }
+  ctx.shadowBlur=0;if(!reduce)raf=requestAnimationFrame(draw);
+ }
+ resize();draw();addEventListener("resize",()=>{cancelAnimationFrame(raf);resize();draw()},{passive:true});
+ addEventListener("pageshow",()=>{if(!finished&&performance.now()-started>5200){clearTimeout(hardTimeout);reveal()}});
+})();
+</script>
+</body>
+</html>
